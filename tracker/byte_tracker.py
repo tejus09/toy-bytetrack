@@ -8,7 +8,8 @@ class BYTETracker:
         self.track_thresh = track_thresh # Threshold for High Conf Detections
         self.track_buffer = track_buffer # Frames to keep a lost track alive
         self.match_thresh = match_thresh # Threshold for IoU Matching
-
+        self.det_thresh = det_thresh # Threshold for Low Conf Detections
+        
         # We have to maintain 3 kind of tracks
         ## 1. Active Tracks (tracked_stracks)
         ## 2. Lost Tracks (lost_stracks)
@@ -19,7 +20,6 @@ class BYTETracker:
         self.removed_stracks = [] # History (Optional)
 
         self.frame_id = 0 # Frame ID Counter
-        self.det_thresh = track_thresh + 0.1 # Slightly higher to start a NEW track
 
     def update(self, boxes : np.ndarray, scores : np.ndarray, class_ids : np.ndarray) -> List[STrack]:
         """

@@ -64,7 +64,7 @@ def linear_assignment(cost_matrix, thresh):
     Solve the Linear Assignment Problem (Hungarian Algorithm)
     """
     if cost_matrix.size == 0:
-        return np.empty((0, 2), dtype=int), tuple(range(cost_matrix.shape[0])), tuple(range(cost_matrix.shape[1]))
+        return np.empty((0, 2), dtype=int), np.array(range(cost_matrix.shape[0])), np.array(range(cost_matrix.shape[1]))
 
     # Scipy's linear_sum_assignment solves min cost
     x, y = linear_sum_assignment(cost_matrix)

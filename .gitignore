@@ -1,0 +1,28 @@
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# macOS system files
+.DS_Store
+.DS_Store?
+._*
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# YOLO weights
+*.pt
+
+# Video files (excluding small sample input)
+*.mp4
+*.avi
+*.mkv
+*.mov
+
+# Exception: Allow the small sample video to be pushed for quick start
+!assets/people-walking.mp4
